@@ -1,0 +1,14 @@
+<Project>
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <GenerateProgramFile>false</GenerateProgramFile>
+
+        <!-- FShparp.Core will be excluded using central versions management,
+             so use central version numbers as workaround -->
+        <MicrosoftNETTestSdkVersion>18.12.0</MicrosoftNETTestSdkVersion>
+        <NUnit3TestAdapterVersion>6.3.1</NUnit3TestAdapterVersion>
+        <NUnitVersion>5.0.0</NUnitVersion>
+        <UnquoteVersion>7.0.1</UnquoteVersion>
+    </PropertyGroup>
+</Project>

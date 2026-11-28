@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Unquote" Version="$(UnquoteVersion)" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Compile Include="AoC.fs" />
+    <Compile Include="Common.fs" />
+  </ItemGroup>
+
+</Project>
