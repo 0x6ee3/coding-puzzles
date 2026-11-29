@@ -15,7 +15,7 @@ let instruction on off toggle (line: string) : Instruction =
   | _ -> failwithf "unknown line format %s" line
 
 let parse on off toggle (input: string) : Instruction list =
-  input.Split '\n' |> Array.map (instruction on off toggle) |> Array.toList
+  Strings.Lines input |> List.map (instruction on off toggle)
 
 let buildBoard instructions =
   let board = Array2D.zeroCreate 1000 1000
