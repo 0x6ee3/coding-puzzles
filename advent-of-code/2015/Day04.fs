@@ -2,12 +2,25 @@ module Day04
 
 open NUnit.Framework
 open Swensen.Unquote
+open System
+open System.Text
+open System.Security.Cryptography
 
-let part1 input = 1
+let md5hash (str: string) (s: string): string =
+  str + s
+  |> Encoding.UTF8.GetBytes
+  |> MD5.HashData
+  |> Convert.ToHexString
 
-let part2 input = 2
+let hashUntilPrefix input (prefix: string) =
+  Seq.map (md5hash input) (Seq.initInfinite string)
+  |> Seq.findIndex (fun s -> s.StartsWith prefix)
+
+let part1 input = hashUntilPrefix input "00000"
+
+let part2 input = hashUntilPrefix input "000000"
 
 [<Test>]
 let tests () =
-  test <@ part1 "" = 1 @>
-  test <@ part2 "" = 2 @>
+  test <@ part1 "abcdef" = 609043 @>
+  test <@ part1 "pqrstuv" = 1048970 @>
