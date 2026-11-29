@@ -6,11 +6,8 @@ open System
 open System.Text
 open System.Security.Cryptography
 
-let md5hash (str: string) (s: string): string =
-  str + s
-  |> Encoding.UTF8.GetBytes
-  |> MD5.HashData
-  |> Convert.ToHexString
+let md5hash (str: string) (s: string) : string =
+  str + s |> Encoding.UTF8.GetBytes |> MD5.HashData |> Convert.ToHexString
 
 let hashUntilPrefix input (prefix: string) =
   Seq.map (md5hash input) (Seq.initInfinite string)

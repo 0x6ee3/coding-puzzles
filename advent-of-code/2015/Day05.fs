@@ -11,8 +11,7 @@ let badwords = Regex("ab|cd|pq|xy", RegexOptions.Compiled)
 let isNice (line: string) =
   vowels.IsMatch line && twice.IsMatch line && not (badwords.IsMatch line)
 
-let part1 =
-  Strings.Lines >> List.filter isNice >> List.length
+let part1 = Strings.Lines >> List.filter isNice >> List.length
 
 let twoLetters = Regex("([a-z]{2}).*\1", RegexOptions.Compiled)
 let repeatedLetter = Regex("([a-z])[a-z]\1", RegexOptions.Compiled)
@@ -20,8 +19,7 @@ let repeatedLetter = Regex("([a-z])[a-z]\1", RegexOptions.Compiled)
 let isNiceTwo (line: string) =
   twoLetters.IsMatch line && repeatedLetter.IsMatch line
 
-let part2 =
-  Strings.Lines >> List.filter isNiceTwo >> List.length
+let part2 = Strings.Lines >> List.filter isNiceTwo >> List.length
 
 [<Test>]
 let tests () =
