@@ -5,13 +5,13 @@ open NUnit.Framework
 open Swensen.Unquote
 
 let parse (input: string) =
-  input.Split([| 'x'; '\n' |], StringSplitOptions.RemoveEmptyEntries)
-  |> Array.map int
-  |> Array.chunkBySize 3
-  |> Array.map (
-    Array.sort
+  Strings.SplitBy "x\n" input
+  |> List.map int
+  |> List.chunkBySize 3
+  |> List.map (
+    List.sort
     >> function
-      | [| a; b; c |] -> a, b, c
+      | [ a; b; c ] -> a, b, c
       | _ -> failwith "Chunk size <> 3!"
   )
 
@@ -20,9 +20,9 @@ let wrap (x, y, z) =
 
 let ribbon (x, y, z) = x * y * z + 2 * (x + y)
 
-let part1 = parse >> Array.sumBy wrap
+let part1 = parse >> List.sumBy wrap
 
-let part2 = parse >> Array.sumBy ribbon
+let part2 = parse >> List.sumBy ribbon
 
 [<Test>]
 let tests () =

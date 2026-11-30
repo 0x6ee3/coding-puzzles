@@ -11,3 +11,6 @@ let rec Permutations (items: 'T list) : seq<'T list> =
         for p in Permutations rest do
           yield item :: p
   }
+
+let Repeat n f =
+  Seq.init n (fun _ -> f) |> Seq.fold (>>) id
