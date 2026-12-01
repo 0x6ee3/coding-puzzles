@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="$(MicrosoftNETTestSdkVersion)" />
+    <PackageReference Include="NUnit" Version="$(NUnitVersion)" />
+    <PackageReference Include="NUnit3TestAdapter" Version="$(NUnit3TestAdapterVersion)" />
+    <PackageReference Include="Unquote" Version="$(UnquoteVersion)" />
+    <ProjectReference Include="../../common/Common.fsproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Day01.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+</Project>
