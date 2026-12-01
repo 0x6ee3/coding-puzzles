@@ -19,7 +19,7 @@ let tours input =
   let routes = lines |> List.collect parseLine
   let distances = routes |> Map.ofList
   let cities = routes |> List.map (fun ((city, _), _) -> city) |> List.distinct
-  cities |> Lists.Permutations |> Seq.map (travel distances)
+  cities |> Seqs.Permutations |> Seq.map (travel distances)
 
 let part1 = tours >> Seq.min
 

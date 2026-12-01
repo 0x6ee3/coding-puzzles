@@ -25,10 +25,10 @@ let lookAndSay (line: string) : string =
   result.ToString()
 
 let part1 (input: string) : int =
-  input |> Lists.Repeat 40 lookAndSay |> String.length
+  input |> Seqs.Repeat 40 lookAndSay |> String.length
 
 let part2 (input: string) : int =
-  input |> Lists.Repeat 50 lookAndSay |> String.length
+  input |> Seqs.Repeat 50 lookAndSay |> String.length
 
 [<Test>]
 let tests () =
