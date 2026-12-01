@@ -4,17 +4,16 @@ open NUnit.Framework
 open Swensen.Unquote
 
 let solve sorter =
-  Strings.Lines
-  >> List.map int
-  >> List.countBy id
+  Commons.Lines
+  >> Array.countBy id
   >> sorter
-  >> List.take 3
-  >> List.map fst
-  >> List.reduce (*)
+  >> Array.take 3
+  >> Array.map (fst >> int)
+  >> Array.reduce (*)
 
-let part1 = solve (List.sortByDescending snd)
+let part1 = solve (Array.sortByDescending snd)
 
-let part2 = solve (List.sortBy snd)
+let part2 = solve (Array.sortBy snd)
 
 [<Test>]
 let tests () =

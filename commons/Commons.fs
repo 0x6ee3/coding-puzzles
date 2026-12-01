@@ -1,4 +1,12 @@
-module Seqs
+module Commons
+
+let SplitBy (splitter: string) (line: string) : string array =
+  line.Split(splitter.ToCharArray(), System.StringSplitOptions.RemoveEmptyEntries)
+
+let Lines = SplitBy "\n"
+
+let IsNumber (str: string) : bool =
+  not (System.String.IsNullOrEmpty str) && Seq.forall System.Char.IsDigit str
 
 let rec Permutations (items: 'T list) : seq<'T list> =
   seq {

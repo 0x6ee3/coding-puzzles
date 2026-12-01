@@ -11,18 +11,17 @@ let next (x, y) =
   | '<' -> x - 1, y
   | _ -> failwithf "Unknown move"
 
-let deliveries = List.scan next (0, 0)
+let deliveries = Seq.scan next (0, 0)
 
-let part1 = Seq.toList >> deliveries >> List.distinct >> List.length
+let part1 = deliveries >> Seq.distinct >> Seq.length
 
 let part2 =
-  Seq.toList
-  >> List.indexed
-  >> List.groupBy (fun (i, _) -> i % 2)
-  >> List.map snd
-  >> List.collect (List.map snd >> deliveries)
-  >> List.distinct
-  >> List.length
+  Seq.indexed
+  >> Seq.groupBy (fun (i, _) -> i % 2)
+  >> Seq.map snd
+  >> Seq.collect (Seq.map snd >> deliveries)
+  >> Seq.distinct
+  >> Seq.length
 
 [<Test>]
 let tests () =

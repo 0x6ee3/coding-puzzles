@@ -7,12 +7,12 @@ open System.Text.RegularExpressions
 let count (line: string) : int =
   line.Length - ((Regex.Unescape line).Length - 2)
 
-let part1 = Strings.Lines >> List.sumBy count
+let part1 = Commons.Lines >> Array.sumBy count
 
 let encodeAndCount (line: string) : int =
   line.Replace("\\", "\\\\").Replace("\"", "\\\"").Length - (line.Length - 2)
 
-let part2 = Strings.Lines >> List.sumBy encodeAndCount
+let part2 = Commons.Lines >> Array.sumBy encodeAndCount
 
 [<Test>]
 let tests () =

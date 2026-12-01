@@ -8,14 +8,14 @@ type Op = int -> int
 type Instruction = Point * Point * Op
 
 let instruction on off toggle (line: string) : Instruction =
-  match Strings.SplitBy " ," line with
-  | [ "turn"; "on"; p1x; p1y; "through"; p2x; p2y ] -> (int p1x, int p1y), (int p2x, int p2y), on
-  | [ "turn"; "off"; p1x; p1y; "through"; p2x; p2y ] -> (int p1x, int p1y), (int p2x, int p2y), off
-  | [ "toggle"; p1x; p1y; "through"; p2x; p2y ] -> (int p1x, int p1y), (int p2x, int p2y), toggle
+  match Commons.SplitBy " ," line with
+  | [| "turn"; "on"; p1x; p1y; "through"; p2x; p2y |] -> (int p1x, int p1y), (int p2x, int p2y), on
+  | [| "turn"; "off"; p1x; p1y; "through"; p2x; p2y |] -> (int p1x, int p1y), (int p2x, int p2y), off
+  | [| "toggle"; p1x; p1y; "through"; p2x; p2y |] -> (int p1x, int p1y), (int p2x, int p2y), toggle
   | _ -> failwithf "unknown line format %s" line
 
-let parse on off toggle (input: string) : Instruction list =
-  Strings.Lines input |> List.map (instruction on off toggle)
+let parse on off toggle (input: string) : Instruction array =
+  Commons.Lines input |> Array.map (instruction on off toggle)
 
 let buildBoard instructions =
   let board = Array2D.zeroCreate 1000 1000

@@ -15,20 +15,20 @@ type Gate =
 type WireMap = Map<string, uint16>
 type GateMap = Map<string, Gate>
 
-let parse (lines: string list) : (WireMap * GateMap) =
+let parse (lines: string array) : (WireMap * GateMap) =
   let mutable wires: WireMap = Map.empty
   let mutable gates: GateMap = Map.empty
 
   for line in lines do
-    match Strings.SplitBy " " line with
-    | [ a; "->"; b ] when Strings.IsNumber a -> wires <- wires.Add(b, uint16 a)
-    | [ a; "->"; b ] -> gates <- gates.Add(b, WIRE a)
-    | [ "NOT"; a; "->"; b ] -> gates <- gates.Add(b, NOT a)
-    | [ a; "LSHIFT"; b; "->"; c ] -> gates <- gates.Add(c, LSHIFT(a, int b))
-    | [ a; "RSHIFT"; b; "->"; c ] -> gates <- gates.Add(c, RSHIFT(a, int b))
-    | [ a; "OR"; b; "->"; c ] -> gates <- gates.Add(c, OR(a, b))
-    | [ "1"; "AND"; b; "->"; c ] -> gates <- gates.Add(c, INC b)
-    | [ a; "AND"; b; "->"; c ] -> gates <- gates.Add(c, AND(a, b))
+    match Commons.SplitBy " " line with
+    | [| a; "->"; b |] when Commons.IsNumber a -> wires <- wires.Add(b, uint16 a)
+    | [| a; "->"; b |] -> gates <- gates.Add(b, WIRE a)
+    | [| "NOT"; a; "->"; b |] -> gates <- gates.Add(b, NOT a)
+    | [| a; "LSHIFT"; b; "->"; c |] -> gates <- gates.Add(c, LSHIFT(a, int b))
+    | [| a; "RSHIFT"; b; "->"; c |] -> gates <- gates.Add(c, RSHIFT(a, int b))
+    | [| a; "OR"; b; "->"; c |] -> gates <- gates.Add(c, OR(a, b))
+    | [| "1"; "AND"; b; "->"; c |] -> gates <- gates.Add(c, INC b)
+    | [| a; "AND"; b; "->"; c |] -> gates <- gates.Add(c, AND(a, b))
     | unknown -> failwithf "not implemented: '%A'" unknown
 
   if wires.Count + gates.Count < lines.Length then
@@ -74,12 +74,12 @@ let apply (wires: WireMap, gates: GateMap) : WireMap =
   wires
 
 let part1 input =
-  let wires, gates = input |> Strings.Lines |> parse
+  let wires, gates = input |> Commons.Lines |> parse
   let wires' = apply (wires, gates)
   wires'["a"]
 
 let part2 input =
-  let wires, gates = input |> Strings.Lines |> parse
+  let wires, gates = input |> Commons.Lines |> parse
   let wires' = apply (wires, gates)
   let wires'' = apply (wires.Add("b", wires'["a"]), gates)
   wires''["a"]
@@ -109,7 +109,7 @@ NOT y -> i"""
         "y", uint16 456
       ]
 
-  let wires = input |> Strings.Lines |> parse |> apply
+  let wires = input |> Commons.Lines |> parse |> apply
 
   for ex in expected do
     if not (wires.ContainsKey ex.Key) then
