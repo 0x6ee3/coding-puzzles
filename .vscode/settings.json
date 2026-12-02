@@ -4,5 +4,8 @@
     "**/obj": true
   },
   "FSharp.inlayHints.typeAnnotations": false,
-  "FSharp.inlayHints.parameterNames": false
+  "FSharp.inlayHints.parameterNames": false,
+  "files.watcherExclude": {
+    "**/target/**": true
+  }
 }
