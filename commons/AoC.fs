@@ -19,7 +19,7 @@ let puzzle day tests part1 part2 =
   }
 
 let solve puzzle =
-  printfn "\n== Day %02d ==" puzzle.Day
+  printfn "== Day %02d ==" puzzle.Day
 
   puzzle.Test()
   printfn "Tests: passed"
@@ -27,5 +27,5 @@ let solve puzzle =
   let file = sprintf "day%02d.txt" puzzle.Day
   let input = File.ReadAllText(Path.Combine("inputs", file)).Trim()
 
-  printfn "Part 1: %s" (puzzle.Part1 input)
-  printfn "Part 2: %s" (puzzle.Part2 input)
+  printfn $"Part 1: {puzzle.Part1 input}"
+  printfn $"Part 2: {puzzle.Part2 input}\n"
