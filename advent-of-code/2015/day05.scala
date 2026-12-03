@@ -1,6 +1,3 @@
-//> using scala 3.10.1
-//> using toolkit 0.9.2
-
 val vowels = "(.*?[aeiou]){3}".r.unanchored
 val twice = "([a-z])\\1".r.unanchored
 val badWords = "ab|cd|pq|xy".r.unanchored
