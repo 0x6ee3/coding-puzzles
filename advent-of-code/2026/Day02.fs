@@ -1,0 +1,13 @@
+module Day02
+
+open NUnit.Framework
+open Swensen.Unquote
+
+let part1 input = 2
+
+let part2 input = 2
+
+[<Test>]
+let tests () =
+  test <@ part1 "" = 1 @>
+  test <@ part1 "" = 2 @>
