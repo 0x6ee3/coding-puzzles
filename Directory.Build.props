@@ -10,5 +10,6 @@
         <NUnit3TestAdapterVersion>6.3.1</NUnit3TestAdapterVersion>
         <NUnitVersion>5.0.0</NUnitVersion>
         <UnquoteVersion>7.0.1</UnquoteVersion>
+        <FSharpPlusVersion>1.9.1</FSharpPlusVersion>
     </PropertyGroup>
 </Project>

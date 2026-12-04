@@ -8,6 +8,7 @@
     <PackageReference Include="NUnit" Version="$(NUnitVersion)" />
     <PackageReference Include="NUnit3TestAdapter" Version="$(NUnit3TestAdapterVersion)" />
     <PackageReference Include="Unquote" Version="$(UnquoteVersion)" />
+    <PackageReference Include="FSharpPlus" Version="$(FSharpPlusVersion)" />
     <ProjectReference Include="../../commons/Commons.fsproj" />
   </ItemGroup>
 
@@ -16,6 +17,7 @@
     <Compile Include="Day02.fs" />
     <Compile Include="Day03.fs" />
     <Compile Include="Day03.Tests.fs" />
+    <Compile Include="Day04.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 </Project>
