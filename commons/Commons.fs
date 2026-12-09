@@ -1,6 +1,7 @@
 module Commons
 
 open System
+open FSharpPlus
 
 let SplitBy (splitter: string) (line: string) : string array =
   line.Split(splitter.ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
@@ -16,7 +17,7 @@ let rec Permutations (items: 'T list) : seq<'T list> =
     | [] -> yield []
     | _ ->
       for i, item in List.indexed items do
-        let rest = List.removeAt i items
+        let rest = List.deleteAt i items
 
         for p in Permutations rest do
           yield item :: p
@@ -36,3 +37,5 @@ let ExistsAny (values: 'a seq) (source: 'a seq) : bool =
 
 let GroupMap f g v =
   Seq.groupBy f v |> Seq.map (fun (k, vs) -> k, Seq.map g vs)
+
+let inline (|Scan|_|) format input = trySscanf format input

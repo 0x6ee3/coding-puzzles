@@ -9,6 +9,7 @@
     <PackageReference Include="NUnit" Version="$(NUnitVersion)" />
     <PackageReference Include="NUnit3TestAdapter" Version="$(NUnit3TestAdapterVersion)" />
     <PackageReference Include="Unquote" Version="$(UnquoteVersion)" />
+    <PackageReference Include="FSharpPlus" Version="$(FSharpPlusVersion)" />
   </ItemGroup>
   
   <ItemGroup>
