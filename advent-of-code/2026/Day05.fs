@@ -11,6 +11,8 @@ type Button =
   | Div of int
   | Digit of int
 
+let digit a = int (a - char '0')
+
 let parse (line: string) : Button array =
   line
   |> Commons.SplitBy "[] "
@@ -18,10 +20,10 @@ let parse (line: string) : Button array =
     match Seq.toList item with
     | [ 'b'; 'k'; 's'; 'p' ] -> BKSP
     | [ 'o'; 'c'; 't' ] -> OCT
-    | [ '*'; a ] -> Mult(int (string a))
-    | [ '/'; a ] -> Div(int (string a))
-    | [ a; '-'; '>'; b ] -> AtoB(int (string a), int (string b))
-    | [ a ] -> Digit(int (string a))
+    | [ '*'; a ] -> Mult(digit a)
+    | [ '/'; a ] -> Div(digit a)
+    | [ a; '-'; '>'; b ] -> AtoB(digit a, digit b)
+    | [ a ] -> Digit(digit a)
     | _ -> failwithf "unknown button %s" item)
 
 let press (button: Button) (display: int) : int =

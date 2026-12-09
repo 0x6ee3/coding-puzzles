@@ -3,27 +3,6 @@ module Day04
 open NUnit.Framework
 open Swensen.Unquote
 
-// let shortestBarcode (line: string) : int =
-//   seq {
-//     for size in 1 .. line.Length do
-//       let valid =
-//         seq {
-//           for offset in 0 .. size - 1 do
-//             let chars =
-//               line
-//               |> Seq.mapi (fun i ch -> if i % size = offset then Some ch else None)
-//               |> Seq.choose id
-
-//             let distinctChars = Set chars - Set "?"
-//             yield distinctChars.Count
-//         }
-//         |> Seq.forall (fun s -> s <= 1)
-
-//       if valid then
-//         yield size
-//   }
-//   |> Seq.head
-
 let shortestBarcode (line: string) : int =
   seq { 1 .. line.Length }
   |> Seq.find (fun size ->
@@ -45,7 +24,6 @@ let tests () =
   test <@ shortestBarcode "rgbrgbrgbr" = 3 @>
   test <@ shortestBarcode "o??v???y" = 5 @>
   test <@ shortestBarcode "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r" = 16 @>
-
   test <@ part1 "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???" = 16 @>
 
   test

@@ -1,12 +1,14 @@
 module Commons
 
+open System
+
 let SplitBy (splitter: string) (line: string) : string array =
-  line.Split(splitter.ToCharArray(), System.StringSplitOptions.RemoveEmptyEntries)
+  line.Split(splitter.ToCharArray(), StringSplitOptions.RemoveEmptyEntries)
 
 let Lines = SplitBy "\n"
 
 let IsNumber (str: string) : bool =
-  not (System.String.IsNullOrEmpty str) && Seq.forall System.Char.IsDigit str
+  not (String.IsNullOrEmpty str) && Seq.forall Char.IsDigit str
 
 let rec Permutations (items: 'T list) : seq<'T list> =
   seq {
@@ -31,3 +33,6 @@ let ApplyForever (fn: 'a -> 'a) (input: 'a) : 'a seq =
 
 let ExistsAny (values: 'a seq) (source: 'a seq) : bool =
   source |> Seq.exists (fun n -> Seq.contains n values)
+
+let GroupMap f g v =
+  Seq.groupBy f v |> Seq.map (fun (k, vs) -> k, Seq.map g vs)
