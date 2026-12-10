@@ -2,6 +2,7 @@ module Day07
 
 open NUnit.Framework
 open Swensen.Unquote
+open Microsoft.Z3
 
 type Instruction =
   | Location of int * int
@@ -34,7 +35,44 @@ let part1 input =
   let x, y = resolve "SHOVEL"
   sprintf "%d,%d" x y
 
-let part2 input = ""
+type Point = { x: RealExpr; y: RealExpr }
+
+let part2 input =
+  use ctx = new Context()
+  use solver = ctx.MkSolver()
+  let instructions = parse input
+
+  let point name =
+    {
+      x = ctx.MkRealConst $"{name}_x"
+      y = ctx.MkRealConst $"{name}_y"
+    }
+
+  for a, ins in instructions do
+    let a = point a
+
+    match ins with
+    | Location(x, y) ->
+      solver.Assert(ctx.MkEq(a.x, ctx.MkInt x))
+      solver.Assert(ctx.MkEq(a.y, ctx.MkInt y))
+    | Direction(dx, dy, b) ->
+      let b = point b
+      solver.Assert(ctx.MkEq(a.x, ctx.MkAdd(b.x, ctx.MkInt dx)))
+      solver.Assert(ctx.MkEq(a.y, ctx.MkAdd(b.y, ctx.MkInt dy)))
+    | Between(b, c) ->
+      let b = point b
+      let c = point c
+      solver.Assert(ctx.MkEq(ctx.MkMul(ctx.MkInt 2, a.x), ctx.MkAdd(b.x, c.x)))
+      solver.Assert(ctx.MkEq(ctx.MkMul(ctx.MkInt 2, a.y), ctx.MkAdd(b.y, c.y)))
+
+  match solver.Check() with
+  | Status.SATISFIABLE ->
+    let realShovel = point "X"
+    let x = solver.Model.Evaluate realShovel.x
+    let y = solver.Model.Evaluate realShovel.y
+    sprintf "%O,%O" x y
+  | Status.UNSATISFIABLE -> "UNSATISFIABLE"
+  | _ -> $"UNKNOWN: {solver.ReasonUnknown}"
 
 [<Test>]
 let tests () =
@@ -52,5 +90,3 @@ D is between E and B"
         =
         "10185,13797"
     @>
-
-  test <@ part2 "" = "" @>
