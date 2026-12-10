@@ -13,8 +13,8 @@ let parse =
   Commons.Lines
   >> Array.map (fun line ->
     match line with
-    | Commons.Scan "%s is at %d,%d" (a, b, c) -> a, Location(int b, int c)
-    | Commons.Scan "%s is %d,%d from %s" (a, b, c, d) -> a, Direction(int b, int c, d)
+    | Commons.Scan "%s is at %d,%d" (a, b, c) -> a, Location(b, c)
+    | Commons.Scan "%s is %d,%d from %s" (a, b, c, d) -> a, Direction(b, c, d)
     | Commons.Scan "%s is between %s and %s" (a, b, c) -> a, Between(b, c)
     | _ -> failwithf "invalid input %s" line)
 
