@@ -46,23 +46,17 @@ let threePresses buttons =
   threeButtons 0 0
 
 let fourDigits (buttons: Button list) : int list =
-  let mutable seen = set [ 0 ]
+  let rec combinations seen pending =
+    match pending with
+    | [] -> Set.toList seen
+    | display :: rest ->
+      if display >= 10_000 || Set.contains display seen then
+        combinations seen rest
+      else
+        let next = buttons |> List.map (fun b -> press b display)
+        combinations (Set.add display seen) (next @ rest)
 
-  let rec combinations display =
-    display
-    :: List.collect
-      (fun b ->
-        let nextDisplay = press b display
-
-        if nextDisplay < 10_000 && not (seen.Contains nextDisplay) then
-          seen <- seen.Add nextDisplay
-          combinations nextDisplay
-        else
-          [])
-
-      buttons
-
-  combinations 0
+  combinations Set.empty [ 0 ]
 
 let part1 input =
   let buttons = parse input |> Array.toList
